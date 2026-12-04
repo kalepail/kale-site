@@ -20,7 +20,7 @@ Learn more about what to do with your KALE (kaletility) in subsequent sections.
 
 Assets exist in two forms on Stellar: 1) as custom tokens created by smart contracts (`C…` addresses), and 2) as assets issued by classic Stellar accounts (`G…` addresses). Each asset issued by a `G…` address has a built-in Stellar Asset Contract (SAC) that allows it to be accessible to Stellar smart contracts.
 
-KALE is an asset issued by a `G…` address and deployed as a SAC on the network, which is what farmers interact with to farm KALE. Currently, 2,500 KALE tokens are emitted per block, with emissions reducing by 5% every 30 days.
+KALE is an asset issued by a `G…` address and deployed as a SAC on the network, which is what farmers interact with to farm KALE. The amount of KALE available per block decreases over time under the mining contract’s emission schedule.
 
 View the [KALE asset](https://stellar.expert/explorer/public/asset/KALE-GBDVX4VELCDSQ54KQJYTNHXAHFLBCA77ZY2USQBM4CSHTTV7DME7KALE-1) and its [SAC address](https://stellar.expert/explorer/public/contract/CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV) on the Stellar Expert block explorer.
 
