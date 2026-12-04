@@ -4,9 +4,11 @@ import DomainAlert from "../components/DomainAlert.svelte";
 
 interface Props {
 	title: string;
+	canonicalPath?: string;
 }
 
-const { title } = Astro.props;
+const { title, canonicalPath } = Astro.props;
+const canonical = canonicalPath && new URL(canonicalPath, Astro.site).href;
 const isProd = import.meta.env.PROD;
 ---
 
@@ -19,11 +21,12 @@ const isProd = import.meta.env.PROD;
 		<link rel="icon" type="image/png" href="/favicon.png" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		{canonical && <link rel="canonical" href={canonical} />}
 
 		<meta property="og:title" content={title}>
 		<meta property="og:description" content="A Proof-of-Teamwork Stellar asset powered by Soroban">
 		<meta property="og:image" content="https://farm.kalepail.com/meta.jpg">
-		<meta property="og:url" content="https://farm.kalepail.com/">
+		<meta property="og:url" content={canonical || "https://farm.kalepail.com/"}>
 		<meta property="og:type" content="website">
 
 		<meta name="twitter:card" content="summary_large_image">
