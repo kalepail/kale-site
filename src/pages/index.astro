@@ -4,9 +4,10 @@ import Header from '../components/Header.svelte';
 import Home from '../components/Home.svelte';
 ---
 
-<Layout title="KALE 🥬">
+<Layout title="KALE Farm 🥬" canonicalPath="/">
 	<main class="p-2 overflow-hidden">
 		<Header client:only="svelte" />
+		<p class="mb-2">New to KALE Farm? <a class="underline" href="/about/">Read the farming guide</a>.</p>
 		<Home client:only="svelte" />
 	</main>
 </Layout>
