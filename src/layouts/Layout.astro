@@ -4,11 +4,23 @@ import DomainAlert from "../components/DomainAlert.svelte";
 
 interface Props {
 	title: string;
+	description?: string;
 	canonicalPath?: string;
+	jsonLd?: Record<string, unknown>;
 }
 
-const { title, canonicalPath } = Astro.props;
-const canonical = canonicalPath && new URL(canonicalPath, Astro.site).href;
+const DEFAULT_DESCRIPTION =
+	"KALE Farm is a Proof-of-Teamwork Stellar asset powered by Soroban. Plant, work, and harvest KALE blocks with a passkey smart wallet.";
+
+const {
+	title,
+	description = DEFAULT_DESCRIPTION,
+	canonicalPath,
+	jsonLd,
+} = Astro.props;
+const siteOrigin = Astro.site?.origin || "https://kalefarm.xyz";
+const canonical = canonicalPath && new URL(canonicalPath, siteOrigin).href;
+const ogImage = new URL("/meta.jpg", siteOrigin).href;
 const isProd = import.meta.env.PROD;
 ---
 
@@ -16,7 +28,7 @@ const isProd = import.meta.env.PROD;
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content="A Proof-of-Teamwork Stellar asset powered by Soroban" />
+		<meta name="description" content={description} />
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<link rel="icon" type="image/png" href="/favicon.png" />
 		<meta name="generator" content={Astro.generator} />
@@ -24,15 +36,17 @@ const isProd = import.meta.env.PROD;
 		{canonical && <link rel="canonical" href={canonical} />}
 
 		<meta property="og:title" content={title}>
-		<meta property="og:description" content="A Proof-of-Teamwork Stellar asset powered by Soroban">
-		<meta property="og:image" content="https://farm.kalepail.com/meta.jpg">
-		<meta property="og:url" content={canonical || "https://farm.kalepail.com/"}>
+		<meta property="og:description" content={description}>
+		<meta property="og:image" content={ogImage}>
+		<meta property="og:url" content={canonical || `${siteOrigin}/`}>
 		<meta property="og:type" content="website">
 
 		<meta name="twitter:card" content="summary_large_image">
 		<meta name="twitter:title" content={title}>
-		<meta name="twitter:description" content="A Proof-of-Teamwork Stellar asset powered by Soroban">
-		<meta name="twitter:image" content="https://farm.kalepail.com/meta.jpg">
+		<meta name="twitter:description" content={description}>
+		<meta name="twitter:image" content={ogImage}>
+
+		{jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
 
 		{isProd && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" is:inline></script>}
 	</head>

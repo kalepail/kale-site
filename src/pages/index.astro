@@ -2,12 +2,35 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.svelte';
 import Home from '../components/Home.svelte';
+
+const webAppJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "WebApplication",
+	name: "KALE Farm",
+	url: "https://kalefarm.xyz/",
+	image: "https://kalefarm.xyz/meta.jpg",
+	description:
+		"KALE Farm is a Proof-of-Teamwork Stellar asset powered by Soroban. Plant, work, and harvest KALE blocks with a passkey smart wallet.",
+	applicationCategory: "UtilitiesApplication",
+	operatingSystem: "Any",
+	browserRequirements: "Requires JavaScript and WebAuthn passkey support",
+	isAccessibleForFree: true,
+	offers: {
+		"@type": "Offer",
+		price: "0",
+		priceCurrency: "USD",
+	},
+};
 ---
 
-<Layout title="KALE Farm 🥬" canonicalPath="/">
+<Layout title="KALE Farm — Proof-of-Teamwork on Stellar" canonicalPath="/" jsonLd={webAppJsonLd}>
 	<main class="p-2 overflow-hidden">
 		<Header client:only="svelte" />
-		<p class="mb-2">New to KALE Farm? <a class="underline" href="/about/">Read the farming guide</a>.</p>
 		<Home client:only="svelte" />
+		<footer class="mt-8 border-t border-gray-200 pt-3 text-sm text-gray-600 flex flex-wrap gap-x-4 gap-y-1" aria-label="Site links">
+			<a class="underline hover:text-black" href="/about/">KALE Farming Guide</a>
+			<a class="underline hover:text-black" href="/leaderboard/">Leaderboard</a>
+			<a class="underline hover:text-black" href="/chat/">Chat</a>
+		</footer>
 	</main>
 </Layout>

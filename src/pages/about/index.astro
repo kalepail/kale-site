@@ -3,11 +3,26 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.svelte';
 import Prose from '../../components/Prose.astro';
 import { Content } from '../../content/about.md';
+
+const description =
+    "Learn how KALE Farm works on Stellar and Soroban: passkey smart wallets, Plant, Work, and Harvest blocks, emission schedule, automation, and troubleshooting.";
+
+const guideJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: "KALE Farming Guide",
+    url: "https://kalefarm.xyz/about/",
+    image: "https://kalefarm.xyz/meta.jpg",
+    description,
+    inLanguage: "en",
+};
 ---
 
-<Layout title="KALE Farm 🥬 / Farming Guide" canonicalPath="/about/">
-    <main class="p-2">
-        <Header client:only="svelte" />
+<Layout title="KALE Farming Guide | KALE Farm" description={description} canonicalPath="/about/" jsonLd={guideJsonLd}>
+    <main>
+        <div class="px-4 sm:px-6 pt-3">
+            <Header client:only="svelte" />
+        </div>
         <Prose>
             <Content />
         </Prose>
