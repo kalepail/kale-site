@@ -2,7 +2,7 @@
 # TODO add an about page explaining what this is and how to use it
 ---
 
-# About
+# KALE Farming Guide
 
 Welcome to the KALE farming web application! 
 
